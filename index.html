@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F443C'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23EF5B25'%3ED4%3C/text%3E%3C/svg%3E">
-<title>D4+｜5 V 低压直流负载电热联测与分级保护 · 组会汇报 V4（图文一体）</title>
-<meta name="description" content="D4+ 5 V 低压直流负载电热联测与分级保护样机 V4 组会汇报网页：10 章图文一体页 + 交互演示台，说明文字直接写入每页正文。页面为交互演示模型，数据均为仿真，非实测记录。">
+<title>D4+｜基于 STM32F407 + RT-Thread 的低压直流负载电热联测与分级保护终端 · 组会汇报 V4（图文一体）</title>
+<meta name="description" content="D4+ 基于 STM32F407 + RT-Thread 的 5 V 低压直流负载电热联测与分级保护终端 V4 组会汇报网页：10 章图文一体页 + 交互演示台，说明文字直接写入每页正文。页面为交互演示模型，数据均为仿真，非实测记录。">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
@@ -205,20 +205,22 @@ canvas{display:block}
 .cover{padding:14px 36px 52px 34px}
 .cover-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:32px;align-items:center;flex:1;min-height:0}
 .cover-copy{min-width:0}
-.cover-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.05em;margin-bottom:18px}
+.cover-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.05em;margin-bottom:12px}
 .cover-eyebrow span{padding:4px 10px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--paper)}
 .cover-eyebrow span:first-child{background:var(--world);color:#F5FAF8;border-color:var(--world)}
+.cover-tech{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.cover-tech b{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent-ink);background:var(--accent-soft);border:1px solid rgba(239,91,37,.28);border-radius:var(--r-pill);padding:3px 9px}
 .cover h1{
   font-family:var(--font-display);font-weight:700;color:var(--ink);
-  font-size:clamp(40px,4.1vw,60px);line-height:1.06;letter-spacing:-.015em;
+  font-size:clamp(38px,3.85vw,56px);line-height:1.06;letter-spacing:-.015em;
 }
 .cover h1 .v5{display:flex;align-items:baseline;gap:6px;line-height:.8;color:var(--accent);margin-bottom:6px}
 .cover h1 .v5 b{font-size:clamp(104px,11.5vw,164px);font-weight:700;letter-spacing:-.05em}
 .cover h1 .v5 i{font-style:normal;font-size:clamp(48px,5.2vw,74px);font-weight:700}
-.cover-lead{margin-top:18px;font-size:16px;color:var(--muted);line-height:1.55;max-width:34ch}
+.cover-lead{margin-top:12px;font-size:15.5px;color:var(--muted);line-height:1.55;max-width:46ch}
 .cover-lead strong{color:var(--ink);font-weight:700}
-.cover-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.cover-stats{display:flex;gap:26px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);max-width:560px}
+.cover-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cover-stats{display:flex;gap:26px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);max-width:560px}
 .cover-stats>div{display:flex;flex-direction:column;gap:2px}
 .cover-stats b{font-family:var(--font-display);font-size:32px;line-height:1;font-weight:700;letter-spacing:-.02em}
 .cover-stats b small{font-family:var(--font-mono);font-size:13px;margin-left:2px;color:var(--muted);font-weight:600}
@@ -541,6 +543,16 @@ canvas{display:block}
 .cost-scale{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;color:var(--muted)}
 .cost-legend{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted)}
 .cost-legend b{color:var(--ink)}
+.res-panel{margin-top:16px;display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.res-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--paper-2)}
+.res-table{width:100%;min-width:720px;border-collapse:collapse;font-size:12px;line-height:1.45}
+.res-table th{padding:8px 11px;text-align:left;font-family:var(--font-mono);font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--muted);border-bottom:1px solid var(--line-2);background:var(--paper);white-space:nowrap}
+.res-table td{padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.res-table tr:last-child td{border-bottom:0}
+.res-table td:first-child{font-weight:700;color:var(--world);white-space:nowrap}
+.res-table td:nth-child(2){font-family:var(--font-mono);font-size:11px;color:var(--ink);min-width:230px}
+.res-table td:last-child{color:var(--muted)}
+.res-pending{color:var(--accent-ink);font-family:var(--font-mono);font-size:10.5px;font-weight:700;white-space:nowrap}
 
 /* ---------- slide 06 ---------- */
 .s6-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;flex:1;min-height:0}
@@ -654,6 +666,14 @@ canvas{display:block}
 .stat-mini b{font-family:var(--font-display);font-size:19px;line-height:1.15;letter-spacing:-.01em}
 .stat-mini b small{font-family:var(--font-mono);font-size:10px;color:var(--muted);font-weight:600}
 .stat-mini em{font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.35}
+.mcu-panel{flex:0 0 auto;display:flex;flex-direction:column;gap:8px}
+.mcu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mcu-item{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--paper-2);min-width:0}
+.mcu-item>span{font-family:var(--font-mono);font-size:9.5px;color:var(--muted);letter-spacing:.03em}
+.mcu-item b{font-size:13px;line-height:1.3;font-weight:700;color:var(--ink)}
+.mcu-item b small{font-family:var(--font-mono);font-size:9.5px;color:var(--muted);font-weight:600}
+.mcu-item em{font-style:normal;font-size:10.5px;line-height:1.38;color:var(--muted)}
+.mcu-item em strong{color:var(--accent-ink);font-weight:700}
 .s8-stamp{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);padding-top:8px;border-top:1px dashed var(--line)}
 .val-layers{flex:1;min-height:100px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .val-layer{display:grid;grid-template-columns:64px auto minmax(0,1fr);align-items:center;gap:8px;padding:6px 9px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--paper-2)}
@@ -909,7 +929,7 @@ canvas{display:block}
   .nav-btns{margin-left:auto}
   .cover{padding:12px 14px 26px}
   .cover-grid{grid-template-columns:1fr;gap:16px;align-items:start}
-  .cover h1{font-size:36px}
+  .cover h1{font-size:31px}
   .cover h1 .v5 b{font-size:96px}
   .cover h1 .v5 i{font-size:44px}
   .cover-lead{font-size:14.5px;margin-top:12px}
@@ -994,6 +1014,11 @@ canvas{display:block}
   .stat-mini-row{grid-template-columns:1fr}
   .stat-mini{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
   .stat-mini em{margin-left:auto}
+  .mcu-grid{grid-template-columns:1fr}
+  .mcu-item{flex-direction:row;align-items:baseline;gap:6px 9px;flex-wrap:wrap}
+  .mcu-item>span{flex:0 0 100%}
+  .mcu-item em{margin-left:auto}
+  .res-panel{margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -1050,7 +1075,7 @@ canvas{display:block}
   <header class="topbar">
     <button class="brand" type="button" data-go="0" aria-label="回到封面">
       <span class="brand-mark">D4+</span>
-      <span class="brand-text"><b>5 V 电热联测与分级保护</b><small>组会汇报 · V4 图文一体</small></span>
+      <span class="brand-text"><b>STM32F407 · RT-Thread 保护终端</b><small>组会汇报 · V4 图文一体</small></span>
     </button>
     <div class="top-meta"><span class="live-dot"></span>交互演示模型｜仿真数据，非实测记录</div>
     <div class="top-actions">
@@ -1080,24 +1105,25 @@ canvas{display:block}
     <section class="slide cover is-active" id="s0" data-slide="0" aria-label="封面">
       <div class="cover-grid">
         <div class="cover-copy">
-          <p class="cover-eyebrow"><span>方向四</span><span>D4+ 基准方案</span><span>组会汇报 · 10 页</span></p>
+          <p class="cover-eyebrow"><span>STM32F407 · RT-Thread</span><span>方向四 · D4+ 基准方案</span><span>组会汇报 · 10 页</span></p>
+          <p class="cover-tech"><b>单片机竞赛项目</b><span>基于 STM32F407 + RT-Thread 的低压直流负载保护终端</span></p>
           <h1>
             <span class="v5"><b>5</b><i>V</i></span>
-            低压直流负载<br>电热联测与分级保护
+            低压直流负载<br>电热联测与分级保护终端
           </h1>
-          <p class="cover-lead">把“读数”做成“保护”：<strong>测量 → 判断 → 切断 → 复位</strong>，一条本地闭环讲清楚。</p>
+          <p class="cover-lead">面向单片机竞赛的实时测控闭环：<strong>多源采样 → 保护优先调度 → 故障闭锁 → 本地交互</strong>。</p>
           <div class="cover-prose">
-            <p>各位老师好，我汇报的项目是<strong>5 V 低压直流负载电热联测与分级保护</strong>，方向四，按 D4+ 基准方案推进。</p>
-            <p>接下来用十分钟，依次汇报背景与需求、方案与软硬件、创新与测试，最后是进度和风险。</p>
+            <p>各位老师好，我汇报的是<strong>基于 STM32F407 和 RT-Thread 的 5 V 低压直流负载电热联测与分级保护终端</strong>，方向四，按 D4+ 基准方案推进。</p>
+            <p>汇报重点是 MCU 在系统里承担什么：多源采集、保护优先调度、八状态闭锁、本地 HMI，以及怎么验证 MCU 指标。</p>
           </div>
           <div class="cover-actions">
             <button class="btn btn-primary btn-lg" type="button" data-go="1">开始汇报 <span aria-hidden="true">→</span></button>
             <button class="btn btn-ghost btn-lg" type="button" data-go="4">直接进演示台</button>
           </div>
-          <div class="cover-stats" aria-label="关键目标">
-            <div><b>1.5<small>A</small></b><span>最大连续电流</span></div>
-            <div><b>2<small>A</small></b><span>保险丝硬件兜底</span></div>
-            <div><b>≤1<small>s</small></b><span>切断目标 · 拟验证</span></div>
+          <div class="cover-stats" aria-label="MCU 关键设计值">
+            <div><b>100<small>ms</small></b><span>采样节拍 · 设计值</span></div>
+            <div><b>4<small>线程</small></b><span>RT-Thread 业务线程</span></div>
+            <div><b>8<small>状态</small></b><span>保护状态机 · D4+</span></div>
           </div>
         </div>
         <div class="cover-visual" aria-label="D4+ 保护闭环示意">
@@ -1109,7 +1135,7 @@ canvas{display:block}
             <circle cx="260" cy="260" r="90" fill="#09231F" stroke="rgba(234,243,240,.22)" stroke-width="1.2"/>
             <text x="260" y="238" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10" letter-spacing="2" fill="rgba(234,243,240,.56)">实时读数 · 仿真</text>
             <text x="260" y="289" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="48" font-weight="700" fill="#F8FBF9">5.00<tspan font-size="18" fill="#EF5B25" dx="3">V</tspan></text>
-            <text x="260" y="314" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="11" fill="rgba(234,243,240,.62)">低压直流负载母线</text>
+            <text x="260" y="314" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10.5" fill="rgba(234,243,240,.62)">STM32F407 · RT-Thread 主控</text>
             <circle cx="260" cy="54" r="5" fill="#EF5B25"/>
             <circle cx="466" cy="260" r="5" fill="#EF5B25"/>
             <circle cx="260" cy="466" r="5" fill="#EF5B25"/>
@@ -1117,13 +1143,13 @@ canvas{display:block}
             <g>
               <rect x="176" y="18" width="168" height="60" rx="8" fill="#123F37" stroke="rgba(234,243,240,.2)"/>
               <text x="260" y="43" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#F5FAF8">采样</text>
-              <text x="260" y="62" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10.5" fill="rgba(234,243,240,.64)">INA226 + SHT30</text>
+              <text x="260" y="62" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10" fill="rgba(234,243,240,.64)">定时采样 · INA226+SHT30</text>
             </g>
             <g>
               <rect x="352" y="222" width="154" height="76" rx="8" fill="#123F37" stroke="rgba(234,243,240,.2)"/>
               <text x="429" y="250" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#F5FAF8">判断</text>
-              <text x="429" y="270" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10.5" fill="rgba(234,243,240,.64)">P / T / dT/dt</text>
-              <text x="429" y="286" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="10.5" fill="rgba(234,243,240,.56)">3 次确认 · 约 300 ms</text>
+              <text x="429" y="270" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10" fill="rgba(234,243,240,.64)">protect_thread 唤醒</text>
+              <text x="429" y="286" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="10.5" fill="rgba(234,243,240,.56)">P / T / dT/dt · 3 次确认</text>
             </g>
             <g>
               <rect x="176" y="444" width="168" height="60" rx="8" fill="#123F37" stroke="rgba(234,243,240,.2)"/>
@@ -1133,14 +1159,14 @@ canvas{display:block}
             <g>
               <rect x="14" y="222" width="154" height="76" rx="8" fill="#123F37" stroke="rgba(234,243,240,.2)"/>
               <text x="91" y="250" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#F5FAF8">复位</text>
-              <text x="91" y="270" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="10.5" fill="rgba(234,243,240,.64)">手动确认 · 不自动重启</text>
+              <text x="91" y="270" text-anchor="middle" font-family="Microsoft YaHei UI,Microsoft YaHei,sans-serif" font-size="10.5" fill="rgba(234,243,240,.64)">状态机闭锁 · 手动确认</text>
               <text x="91" y="286" text-anchor="middle" font-family="Cascadia Mono,Consolas,monospace" font-size="10.5" fill="rgba(234,243,240,.56)">T ≤ 50 °C</text>
             </g>
           </svg>
         </div>
       </div>
       <div class="cover-foot">
-        <span>D4+ · 5 V 低压直流负载电热联测与分级保护样机</span>
+        <span>D4+ · STM32F407 + RT-Thread 电热联测与分级保护终端</span>
         <span>10 章 · 建议 10–12 分钟</span>
         <span>交互演示模型｜仿真数据，非实测记录</span>
       </div>
@@ -1152,14 +1178,14 @@ canvas{display:block}
         <span class="s-index">01</span>
         <div class="s-titles">
           <span class="s-kicker">项目概述 / OVERVIEW</span>
-          <h2 class="s-title">从“能读数”到“能保护”</h2>
+          <h2 class="s-title">从“能读数”到“嵌入式保护终端”</h2>
         </div>
-        <p class="s-sub">前期只做了 0–1 V 电压测量；D4+ 补上电流、功率、温度和本地切断，接成一条可演示的保护链。</p>
+        <p class="s-sub">以 0–1 V 电压测量为起点，用 STM32F407 + RT-Thread 把多源采样、实时判断、切断闭锁与本地交互做成终端。</p>
       </header>
       <div class="page-prose">
         <p>前期基础是 0–1 V 电压测量、外部 ADC 和串口显示；能“读数”，但<strong>看不到电流、功率和温度，也没有执行动作</strong>。</p>
-        <p>D4+ 要补的，就是把 5 V 负载的“电”和“热”放进同一条本地闭环：同步采样 V、I、P、T，联合判断，异常切断，再手动复位。</p>
-        <p>看下面这个堵转例子：只看电流 <strong>0.72 A</strong>，低于 1.5 A 上限，不会动作；但 D4+ 同时看到温升速率 <strong>+14 °C/min</strong>，超过 5 °C/min 阈值，就能提前预警或切断。这里所有指标都是<strong>设计目标、拟验证</strong>，不是实测成绩；明确了缺口，再看具体面向什么场景、满足哪些需求。</p>
+        <p>D4+ 不是简单加几个传感器，而是用 <strong>STM32F407 + RT-Thread</strong> 把 V、I、P、T 同步采样、保护判断、MOSFET 切断和手动复位拆成 4 个线程、8 个状态机状态，做成一台本地独立运行的终端。</p>
+        <p>为什么必须用 MCU：纯硬件比较器只能做固定阈值；这里需要<strong>多源判据、dT/dt 趋势计算、连续 3 次确认、传感器故障诊断、状态闭锁和复位互锁，再加 OLED / 按键 / 串口事件记录</strong>。比如堵转时电流 <strong>0.72 A</strong> 低于 1.5 A 上限，但温升速率 <strong>+14 °C/min</strong> 超过 5 °C/min，MCU 才能联合判断并提前切断。所有指标都是<strong>设计目标、拟验证</strong>，不是实测成绩。</p>
       </div>
       <div class="s1-grid">
         <section class="panel s1-flow" aria-label="能力跃迁流程">
@@ -1179,8 +1205,8 @@ canvas{display:block}
             <span class="flow-arrow" aria-hidden="true">→</span>
             <button type="button" class="stage-step is-target is-active" data-stage="c">
               <span class="stage-tag">D4+</span>
-              <b>5 V 电热联测与分级保护</b>
-              <small>V · I · P · T 同步采样 → 判断 → 切断</small>
+              <b>STM32 实时保护终端</b>
+              <small>4 线程 · 8 状态 · 本地闭环</small>
             </button>
           </div>
           <div class="main-chain" aria-label="主链路">
@@ -1207,13 +1233,13 @@ canvas{display:block}
               <div class="ct-row is-key"><span>温升 dT/dt</span><div class="ct-track is-over"><i style="width:100%"></i><u style="left:36%"></u></div><b>+14 °C/min · 超 5 阈值</b></div>
             </div>
           </div>
-          <p class="detail-line" id="s1Detail">D4+：把 5 V 桌面负载的“电”与“热”放进同一条本地闭环，先保证主链路能演示，再叠加增强规则。</p>
+          <p class="detail-line" id="s1Detail">D4+：STM32F407 跑 RT-Thread，把多源采样、保护判据、状态机闭锁和本地 HMI 放进同一条可验证的保护链。</p>
         </section>
         <aside class="s1-side">
           <div class="stat-row">
-            <div class="stat-card"><span>母线</span><b>5<small>V</small></b><em>低压直流 · 不接市电</em></div>
-            <div class="stat-card"><span>连续上限</span><b>1.5<small>A</small></b><em>2 A 保险丝兜底</em></div>
-            <div class="stat-card"><span>切断目标</span><b>≤1<small>s</small></b><em>设计目标 · 待实测</em></div>
+            <div class="stat-card"><span>采样节拍</span><b>100<small>ms</small></b><em>传感器线程 · 设计值</em></div>
+            <div class="stat-card"><span>业务线程</span><b>4<small>线程</small></b><em>保护优先 · RT-Thread</em></div>
+            <div class="stat-card"><span>保护状态</span><b>8<small>状态</small></b><em>D4+ 状态机</em></div>
           </div>
           <section class="panel boundary">
             <div class="panel-h"><h3>边界与口径</h3><span class="badge badge-warn">非实测</span></div>
@@ -1221,12 +1247,12 @@ canvas{display:block}
               <li><b>对象</b><span>实验室桌面与教学演示中的 5 V 直流负载</span></li>
               <li><b>指标</b><span>页面数值均为设计目标 / 拟验证，不是实测成绩</span></li>
               <li><b>复位</b><span>手动确认后不自动重启，避免带故障反复上电</span></li>
-              <li><b>定位</b><span>不替代商用保护器，不主张“首创”</span></li>
+              <li><b>定位</b><span>面向单片机竞赛的实时测控终端，不替代商用保护器</span></li>
             </ul>
           </section>
         </aside>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：为什么不只看电流？答：电流正常也可能堵转发热，电判据和热判据各有盲区，联合才更早发现异常。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：纯硬件比较器也能保护，为什么必须用单片机？答：比较器快，但只能做固定阈值；MCU 负责多源采集、dT/dt 计算、3 次确认、传感器故障诊断、八状态闭锁、手动复位互锁，以及 OLED / 按键 / 串口记录。安全兜底仍由 2 A 保险丝和默认关断承担。</p></details>
     </section>
 
     <!-- ============ 02 需求分析与应用场景 ============ -->
@@ -1241,8 +1267,8 @@ canvas{display:block}
       </header>
       <div class="page-prose">
         <p>应用场景定在实验室桌面和教学演示，负载是 5 V 低压直流：小风扇、LED 灯串、USB 小执行器。我们的边界是 <strong>5 V 母线、最大连续 1.5 A、2 A 保险丝硬件兜底</strong>；三类负载日常工作在 0.3 到 0.7 A 左右。</p>
-        <p>八项功能按四组理解：F1、F2 是采样与本地显示；F3、F4 是电、热判断；F5、F6 是执行与分级切断报警；F7、F8 是本地交互、记录和串口扩展。它不替代商用保护器，定位是面向 5 V 教学与桌面负载的可演示样机。</p>
-        <p>这些需求在往届电赛和重庆赛事里已经有哪些做法？下一页用四个坐标快速定位。</p>
+        <p>八项功能按四组理解：F1、F2 是采样与本地显示；F3、F4 是电、热判断；F5、F6 是执行与分级切断报警；F7、F8 是本地交互、记录和串口扩展。它不替代商用保护器，定位是面向 5 V 教学与桌面负载的可演示样机。落到 MCU 上，F1–F8 分别对应 I²C 采样、滤波与 dT/dt 解算、状态机判断、PWM / GPIO 执行、OLED / 按键和 UART 事件。</p>
+        <p>这些需求按什么技术路线实现？下一页用四个坐标快速定位。</p>
       </div>
       <p class="demo-cue"><b>演示</b><span>点左侧任一负载卡片，右侧电流曲线会联动；F1–F8 不用逐条念，按四组带过即可。</span></p>
       <div class="s2-grid">
@@ -1330,7 +1356,7 @@ canvas{display:block}
           </div>
         </div>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：和商用保护器有什么区别？答：商用产品成熟可靠；我们把采样、电热联合判断、本地执行和教学演示集成在一块可解释的样机上，不主张替代。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：和商用保护器有什么区别？答：商用产品成熟可靠；我们在单片机上重点跑通多源采样、实时调度、执行闭锁和本地交互，作为教学与竞赛样机，不主张替代商用产品。</p></details>
     </section>
 
     <!-- ============ 03 研究现状 ============ -->
@@ -1339,71 +1365,71 @@ canvas{display:block}
         <span class="s-index">03</span>
         <div class="s-titles">
           <span class="s-kicker">研究现状 / POSITIONING</span>
-          <h2 class="s-title">竞赛有“测”，缺“热 + 执行”</h2>
+          <h2 class="s-title">从“单点检测”到“实时闭环”</h2>
         </div>
-        <p class="s-sub">只用 4 个公开坐标做背景论证：往届电赛与重庆赛事调研，用来说明 D4+ 为什么选“电热联测 + 分级保护”。</p>
+        <p class="s-sub">按技术路线而不是按赛事梳理：单点阈值、纯测量显示、上位机方案、单片机竞赛作品；目标是把多源判据放进 RTOS 实时任务。</p>
       </header>
       <div class="page-prose">
-        <p>研究现状只作背景。我们梳理了往届电赛 <strong>2019 C、2023 J、2024 B</strong> 和重庆赛事公开作品。这些作品各有侧重：有的强在电源与测量，有的强在控制与显示，也有的做了单一过流或过温保护。</p>
-        <p>共同点是：要么只“测”，要么只做单点保护；把<strong>“电 + 热 + 本地执行”</strong>放在同一条 5 V 桌面闭环里的公开作品相对少。所以我们不主张首创，只把组合与验证做扎实；既然空白在组合，下面看 D4+ 怎么把这条链搭起来。</p>
+        <p>研究现状不再按赛事堆题。往届电赛 <strong>2019 C、2023 J、2024 B</strong> 只作为测量与校准背景；对单片机竞赛更有参考价值的是四条技术路线：单点阈值 / 保护芯片、纯测量显示仪表、上位机采集判断、单片机竞赛公开作品。</p>
+        <p>前三类方案要么只做固定阈值，要么只测不执行，要么依赖上位机；单片机作品通常样机完整、现场可演示，但“INA226 + 阈值 + 继电器 + OLED”正在同质化。<strong>空位不在单个传感器，而在把多源判据、保护优先调度和本地闭锁做进同一个 MCU 实时系统</strong>，所以我们不主张首创，只把组合与验证做扎实。</p>
       </div>
-      <p class="demo-cue"><b>演示</b><span>点 2024 坐标，右侧会切到对应定位；调研只停在“空白是组合”即可，不展开成综述。</span></p>
+      <p class="demo-cue"><b>演示</b><span>点“单点阈值”或“单片机作品”坐标，右侧切到对应说明；调研停在“技术路线空位是 MCU 实时闭环”即可，不展开成综述。</span></p>
       <div class="s3-grid">
         <section class="panel s3-map-panel">
           <div class="panel-h"><h3>定位矩阵 · 点击标签</h3><span class="hint">覆盖越靠右上越完整</span></div>
           <div class="gap-wrap">
-            <span class="axis-y">本地执行 / 保护 →</span>
+            <span class="axis-y">仅测量 / 无本地闭锁 → 本地执行 / 闭锁</span>
             <div class="gap-map" id="gapMap">
               <div class="quad q1">
-                <span>本地执行 · 简单阈值</span>
-                <button class="past-dot" type="button" style="left:26%;top:31%" data-past="cq">重庆赛事</button>
+                <span>本地执行 · 单点阈值</span>
+                <button class="past-dot" type="button" style="left:24%;top:42%" data-past="single">单点阈值</button>
+                <button class="past-dot is-active" type="button" style="left:76%;top:34%" data-past="mcu">单片机作品</button>
               </div>
               <div class="quad q2 is-target">
                 <span>本项目定位</span>
-                <div class="target-box">D4+ · 电热联测<br>+ 分级保护</div>
+                <div class="target-box">D4+ · 多源判据<br>+ RTOS 实时调度</div>
               </div>
               <div class="quad q3">
                 <span>测量 / 故障检测 / 显示</span>
-                <button class="past-dot" type="button" style="left:27%;top:71%" data-past="c2019">2019 C</button>
-                <button class="past-dot" type="button" style="left:43%;top:61%" data-past="j2023">2023 J</button>
+                <button class="past-dot" type="button" style="left:27%;top:70%" data-past="display">纯测量显示</button>
               </div>
               <div class="quad q4">
-                <span>功率分析 / 故障辨识</span>
-                <button class="past-dot" type="button" style="left:72%;top:72%" data-past="b2024">2024 B</button>
+                <span>多源分析 / 上位机</span>
+                <button class="past-dot" type="button" style="left:70%;top:70%" data-past="host">上位机方案</button>
               </div>
             </div>
-            <span class="axis-x">单一阈值 / 测量显示 → 电热联合</span>
+            <span class="axis-x">单一阈值 / 测量显示 → 多源联合</span>
           </div>
-          <p class="past-note" id="pastNote"><b>2019 电赛 C 题：</b>给了“5 V 负载故障检测 + 报警 + 显示”的传统；没覆盖热保护与本地切断闭环。</p>
+          <p class="past-note" id="pastNote"><b>单片机竞赛公开作品：</b>场景真实、样机完整、现场能演示；但“INA226 + 阈值 + 继电器 + OLED”正在同质化。D4+ 的差异是把多源判据、RTOS 保护优先调度和八状态闭锁放进同一套 MCU 固件。</p>
         </section>
-        <div class="s3-list" role="group" aria-label="往届电赛与重庆赛事调研">
-          <button class="past-row is-active" type="button" data-past="c2019">
-            <span class="past-code">2019 电赛 C 题</span>
-            <b>线路负载及故障检测装置</b>
-            <small>给了：5 V 负载故障检测 / 报警 / 显示</small>
+        <div class="s3-list" role="group" aria-label="四条技术路线调研">
+          <button class="past-row" type="button" data-past="single">
+            <span class="past-code">路线 01 · 硬件保护</span>
+            <b>单点阈值 / 保护芯片</b>
+            <small>给了固定阈值与快速切断；缺多源判据、趋势与事件记录</small>
           </button>
-          <button class="past-row" type="button" data-past="j2023">
-            <span class="past-code">2023 电赛 J 题</span>
-            <b>线路故障自动检测系统</b>
-            <small>给了：故障元件编号与断路 / 短路辨识</small>
+          <button class="past-row" type="button" data-past="display">
+            <span class="past-code">路线 02 · 测量仪表</span>
+            <b>纯测量显示仪表</b>
+            <small>给了 V / I / P 校准与显示；缺本地执行与闭锁</small>
           </button>
-          <button class="past-row" type="button" data-past="b2024">
-            <span class="past-code">2024 电赛 B 题</span>
-            <b>单相功率分析仪</b>
-            <small>给了：V / I / P / PF 测量与 1% 级校准意识</small>
+          <button class="past-row" type="button" data-past="host">
+            <span class="past-code">路线 03 · 上位机</span>
+            <b>PC / 云平台采集判断</b>
+            <small>给了曲线与记录；离线独立保护不足</small>
           </button>
-          <button class="past-row" type="button" data-past="cq">
-            <span class="past-code">重庆赛事 · 近两届</span>
-            <b>大学生单片机竞赛公开作品</b>
-            <small>给了：真实场景 + 完整样机 + 现场演示</small>
+          <button class="past-row is-active" type="button" data-past="mcu">
+            <span class="past-code">路线 04 · 单片机作品</span>
+            <b>竞赛样机与公开作品</b>
+            <small>场景真实、样机完整；多集中在 INA226 + 阈值 + 继电器 + OLED</small>
           </button>
           <div class="gap-conclusion">
             <b>结论</b>
-            <span>场景要真实、样机要完整、现场能演示；仅“INA226 + 阈值 + 继电器 + OLED”正在同质化。</span>
+            <span>竞赛作品要场景真实、样机完整、现场能演示；同质化之外，空位是“多源判据 + RTOS 实时调度 + 故障闭锁”的 MCU 系统闭环。</span>
           </div>
         </div>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：创新点在哪？答：不在单点原理，而在电热联合判据和本地闭环的工程组合，第 07 页展开。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：创新点在哪？答：不在单点原理，而在把多源判据、保护优先调度和本地闭锁做成可验证的 MCU 实时系统，第 07 页展开。</p></details>
     </section>
     <!-- ============ 04 总体方案 · 交互演示台 ============ -->
     <section class="slide s4" id="s4" data-slide="4" aria-label="04 总体方案与交互演示台">
@@ -1417,7 +1443,7 @@ canvas{display:block}
       </header>
       <div class="page-prose">
         <p>总体链路从左到右：USB 5 V 输入，经过 INA226 高侧采样，再经过 2 A 保险丝到负载；低侧 N-MOSFET 负责切断，SHT30 贴近负载测温，主控是 STM32F407，跑 RT-Thread。</p>
-        <p>下面的演示台先看“过功率”：功率超过 4 W 先预警，超过 5 W 连续确认三次后切断闭锁，演示模型约 1.7 秒；只能手动复位，不会自动重启。再看“过温”：温度超过 55 °C 跳闸闭锁；温度还高时点复位会被拒绝，要冷却到 50 °C 以下才能复位。</p>
+        <p>这条链落在 4 个线程：sensor_thread 定时经 I²C 取 INA226 / SHT30 并滤波打包，protect_thread 被消息唤醒判断并驱动 MOSFET，hmi_thread 刷 OLED / 按键，comm_thread 管串口事件。下面的演示台先看过功率：超过 4 W 预警、超过 5 W 连续确认三次后切断闭锁（模型约 1.7 秒），只能手动复位；再看“过温”：超过 55 °C 跳闸，高温时复位被拒，冷却到 50 °C 以下才能复位。演示时同时看状态迁移和事件时间戳，不只看 P/T 曲线。</p>
       </div>
       <div class="demo-steps" aria-label="演示顺序"><b>演示顺序</b><span>① 过功率</span><i>→</i><span>② 手动复位</span><i>→</i><span>③ 过温</span><i>→</i><span>④ 高温复位被拒</span><i>→</i><span>⑤ 冷却至 ≤50 °C 后复位</span></div>
       <div class="s4-body">
@@ -1606,9 +1632,9 @@ canvas{display:block}
         </section>
       </div>
       <div class="page-prose page-tail">
-        <p>再强调一次：曲线和读数都是<strong>交互演示模型的仿真数据</strong>，用来讲清逻辑，不是实测记录。演示台背后对应的是 8 个硬件模块，下一页拆开看关键路径。</p>
+        <p>再强调一次：曲线和读数都是<strong>交互演示模型的仿真数据</strong>，用来讲清逻辑，不是实测记录。演示台背后是 4 线程调度 + 8 状态机 + 三次确认；下一页先看 MCU 外设资源怎样分配。</p>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：演示结果能当实测吗？答：不能。演示台是仿真模型，用于讲清保护逻辑；真实精度和响应时间要按第 08 页用例在实物上测。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：演示结果能当实测吗？答：不能。演示台是仿真模型，用于讲清保护逻辑；真实精度、保护线程最坏响应和阻塞注入结果要按第 08 页用例在实物上测。</p></details>
     </section>
 
     <!-- ============ 05 硬件设计 ============ -->
@@ -1617,16 +1643,16 @@ canvas{display:block}
         <span class="s-index">05</span>
         <div class="s-titles">
           <span class="s-kicker">硬件设计 / HARDWARE</span>
-          <h2 class="s-title">模块不多，但边界清楚</h2>
+          <h2 class="s-title">主控为核，外设各就各位</h2>
         </div>
-        <p class="s-sub">主控与传感器全部模块化；采样、执行和保护兜底分开，任何一块换型都不推倒重来。</p>
+        <p class="s-sub">STM32F407VET6 负责采样、判断、执行与交互；功率路径、采样路径和硬件兜底分开，先看外设资源怎样分配。</p>
       </header>
       <div class="page-prose">
-        <p>硬件八个模块，围绕三条关键路径。第一是采样：INA226 高侧采样，配 0.05 Ω、1% 分流电阻；SHT30 靠近负载，尽量测到真实温升。</p>
-        <p>第二是执行：低侧 N-MOSFET 切断负载，栅极用 100 Ω 串联、10 kΩ 下拉，保证上电默认关断。第三是兜底：2 A 保险丝串在主回路，即使软件或 MOSFET 失效，硬件也能断开。</p>
-        <p>再加上扩展板、OLED、双按键和 5 V 供电；BOM 是估算的 150 到 300 元，采购价会有浮动。硬件提供了采样和执行，怎么判断、什么时候切断，要看下一页的软件保护链。</p>
+        <p>硬件八个模块里，主控是 <strong>STM32F407VET6</strong>：168 MHz Cortex-M4F，跑 RT-Thread，用 I²C1 接 INA226（0x40）和 SHT30（0x44），用 PA6 / TIM3_CH1 输出 PWM 做 200 ms 软启动，按键接 PE0–PE2，串口用 USART1 PA9/PA10 做事件遥测。</p>
+        <p>采样与执行分离：INA226 高侧采样配 0.05 Ω、1% 分流电阻；SHT30 贴近负载；低侧 N-MOSFET 执行切断，栅极 100 Ω 串联、10 kΩ 下拉保证上电默认关断；2 A 保险丝串在主回路做硬件兜底。</p>
+        <p>选 F407 主要看外设与 I/O 余量：两路 I²C、定时器 PWM、多路 GPIO、UART 以及 SWD 调试都能同时落下；Flash / RAM / 最大栈占用标“待实测”。OLED、双按键和 5 V 供电组成人机部分，BOM 估算 150–300 元，采购价会浮动。下面资源表把引脚、外设和线程对应起来。</p>
       </div>
-      <p class="demo-cue"><b>演示</b><span>依次点 INA226、SHT30、低侧 MOSFET，再指主链路上的保险丝；不用逐个模块念参数。</span></p>
+      <p class="demo-cue"><b>演示</b><span>先点 STM32F407 看主控详情和下方资源表，再点 INA226 / SHT30 / MOSFET 与保险丝；参数不必逐个念，重点讲外设与线程的对应。</span></p>
       <div class="s5-grid">
         <section class="panel s5-map">
           <div class="panel-h"><h3>硬件模块图 · 点击模块</h3><span class="hint"><span class="m-hint">左右滑动 · </span>8 个可点击模块</span></div>
@@ -1728,7 +1754,22 @@ canvas{display:block}
           </section>
         </aside>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：为什么高侧采样加低侧开关？答：高侧采样不破坏负载地线，便于同时读负载电压；低侧 N-MOSFET 驱动简单、导通电阻低，适合 5 V 低压切断。</p></details>
+      <section class="panel res-panel" aria-label="STM32F407 主控资源分配表">
+        <div class="panel-h"><h3>主控资源分配 · STM32F407VET6</h3><span class="hint">设计目标 / 资源占用待实测</span></div>
+        <div class="res-wrap">
+          <table class="res-table">
+            <thead><tr><th>用途</th><th>外设 / 引脚</th><th>对应线程 / 作用</th></tr></thead>
+            <tbody>
+              <tr><td>电热采样</td><td>I²C1 PB6/PB7 · INA226 0x40 + SHT30 0x44</td><td>sensor_thread：100 ms 采样 / 5 点滤波 / dT/dt 打包</td></tr>
+              <tr><td>执行与软启动</td><td>TIM3_CH1 / PA6</td><td>PWM 200 ms 软启动；protect_thread 跳闸时立即关断 MOSFET</td></tr>
+              <tr><td>人机交互</td><td>OLED SSD1306 0x3C · 按键 PE0–PE2 · 蜂鸣器</td><td>hmi_thread：200 ms 刷新显示 / 按键 / 分级提示</td></tr>
+              <tr><td>通信与调试</td><td>USART1 PA9/PA10 · SWD</td><td>comm_thread：1 s 遥测与事件输出；SWD 下载与在线调试</td></tr>
+              <tr><td>系统保障</td><td>看门狗 · 栈监测 · Flash / RAM</td><td>T10 验证复位后负载默认关闭；资源占用标 <span class="res-pending">待实测</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：为什么选 F407、引脚和外设怎么分？答：F407VET6 的 I²C、定时器 PWM、GPIO、UART 和 SWD 资源足够同时接采样、执行、人机与通信；高侧采样不破坏负载地线，低侧 N-MOSFET 驱动简单、导通电阻低，适合 5 V 低压切断。Flash / RAM / 栈占用待实测后补表。</p></details>
     </section>
 
     <!-- ============ 06 软件设计 ============ -->
@@ -1739,13 +1780,13 @@ canvas{display:block}
           <span class="s-kicker">软件设计 / FIRMWARE</span>
           <h2 class="s-title">四线程，保护永远先跑</h2>
         </div>
-        <p class="s-sub">RT-Thread 四线程优先级：保护判断最高，采样、显示、通信依次降低；保护不依赖显示与串口。</p>
+        <p class="s-sub">重点不是接上传感器，而是采样、解算、保护、显示、通信共享 CPU 时，保护线程不被显示与串口拖慢。</p>
       </header>
       <div class="page-prose">
-        <p>软件跑在 RT-Thread 上，四个线程按优先级从高到低是<strong>安全保护、采样、判断、界面交互</strong>，保护永远优先。采样 10 毫秒一次，判断 50 毫秒一次；四条判据是<strong>功率、温度、温升速率、传感器故障</strong>。</p>
-        <p>功率或温度超限后连续确认三次，约 300 毫秒再动作；从检测到切断，设计目标是 1 秒以内，待实测验证。状态机一共八个状态，核心是跳闸后闭锁在 TRIPPED，只接受手动复位，不会自动重启。这些机制组合起来，就是下一页要讲的四个创新点。</p>
+        <p>软件跑在 RT-Thread 上，四个线程按优先级 8、10、12、14 排列：<strong>protect_thread 保护最高，sensor_thread 100 ms 采样一次，hmi_thread 200 ms，comm_thread 1 s</strong>。sensor_thread 经 I²C 取 INA226 / SHT30，做 5 点滤波和 dT/dt 打包后投递消息；protect_thread 被新样本唤醒，统一判断<strong>功率、温度、温升速率、传感器故障</strong>四条判据。</p>
+        <p>超限后连续确认三次，约 300 ms 再动作；从检测到切断的设计目标是 1 秒以内。八状态机的核心是跳闸后闭锁在 TRIPPED，只接受手动复位，不会自动重启。显示刷屏或串口长包不能阻塞保护线程：保护线程里不放 OLED 和串口操作，优先级 8 抢占低优先级线程，堆栈与看门狗兜底；这些要靠 T10 阻塞注入和 MCU 指标来验证。</p>
       </div>
-      <p class="demo-cue"><b>演示</b><span>点“温升速率”或“传感器故障”判据，展示流程分支高亮；再点状态链里的 TRIPPED，读出“闭锁、手动复位”。</span></p>
+      <p class="demo-cue"><b>演示</b><span>点“温升速率”或“传感器故障”判据看流程分支高亮；再点状态链里的 TRIPPED 和 SOFT_START，读出闭锁、手动复位与启动屏蔽。</span></p>
       <div class="s6-grid">
         <section class="panel rule-panel">
           <div class="panel-h">
@@ -1851,7 +1892,7 @@ canvas{display:block}
               <div class="th-bar"><i style="width:46%"></i></div>
               <span class="th-desc">1 s / 串口事件 · 遥测与命令</span>
             </div>
-            <p class="thread-axis">保护线程由消息唤醒，优先于显示与串口；堆栈与看门狗兜底，通信异常不阻塞保护。</p>
+            <p class="thread-axis">保护线程由新样本消息唤醒并抢占低优先级线程；显示刷屏、串口长包不阻塞保护；堆栈与看门狗兜底，异常后负载默认关闭。</p>
           </section>
           <section class="panel state-panel">
             <div class="panel-h"><h3>D4+ 八状态链 · 点击查看</h3><span class="hint">D4-Lite 为 5 状态</span></div>
@@ -1872,12 +1913,12 @@ canvas{display:block}
               <span class="state-arrow" aria-hidden="true">→</span>
               <button type="button" class="state-btn" data-state="COOLDOWN"><b>COOLDOWN</b><small>冷却确认</small></button>
             </div>
-            <div class="state-note" id="stateNote" aria-live="polite"><b>RUNNING · 运行</b>100 ms 采样与保护判断；负载正常供电。</div>
+            <div class="state-note" id="stateNote" aria-live="polite"><b>RUNNING · 运行</b>sensor_thread 100 ms 采样，protect_thread 由消息唤醒做保护判断；负载正常供电。</div>
             <p class="state-foot">WARNING 可回到 RUNNING；TRIPPED 只能经手动复位进入 COOLDOWN，再回到 IDLE；D4-Lite 无 SELF_TEST / SOFT_START / COOLDOWN。</p>
           </section>
         </div>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：为什么不用裸机、为什么要三次确认？答：RT-Thread 让采样、保护、显示职责清晰、优先级可控；三次确认避开单次采样噪声，约 300 ms 仍远小于 1 s 目标。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：为什么不用裸机、为什么三次确认？答：RT-Thread 让采样、保护、显示、通信职责清晰、优先级可控，保护线程由消息触发；三次确认避开单次采样噪声，约 300 ms 远小于 1 s 目标。再问显示 / 串口会不会拖慢保护：保护线程不碰显示和串口，靠优先级抢占与消息投递隔离，用 T10 做阻塞注入实测。</p></details>
     </section>
       <!-- ============ 07 创新点 ============ -->
     <section class="slide" id="s7" data-slide="7" aria-label="07 创新点">
@@ -1885,19 +1926,19 @@ canvas{display:block}
         <span class="s-index">07</span>
         <div class="s-titles">
           <span class="s-kicker">创新点 / MECHANISMS</span>
-          <h2 class="s-title">四条组合机制，不堆“首创”</h2>
+          <h2 class="s-title">四条 MCU 着力点，不堆“首创”</h2>
         </div>
-        <p class="s-sub">创新落在“机制 + 边界”：每条都能对应测试用例，也明确说清不做什么。</p>
+        <p class="s-sub">创新落在 MCU 实时系统：多源判据怎么调度、故障怎么闭锁、保护线程怎么不被拖慢、外设怎么集成并验证。</p>
       </header>
       <div class="page-prose">
-        <p>创新点不是单点原理，而是<strong>四条组合机制</strong>。第一，电热联合判据：功率、温度、温升速率一起看，解决“功率不高但温升快”的堵转和接触不良。第二，本地闭环与手动复位：采样、判断、切断、复位都在板端完成，串口只做遥测和命令，不依赖上位机。</p>
-        <p>第三，保护优先的线程划分：安全线程优先级最高，显示和串口不能挡住切断。第四，面向 5 V 桌面场景的工程集成：USB 供电、保险丝、MOSFET、OLED 和按键做成可演示样机；我们不主张首创，也不替代商用保护器。说到验证，下一页看测试怎么分层、目前哪些还待实测。</p>
+        <p>创新点不是单点原理，而是<strong>四个 MCU 设计着力点</strong>。第一，多源判据的统一调度：sensor_thread 滤波打包，protect_thread 消息唤醒后统一判断 P、T、dT/dt，解决“功率不高但温升快”的堵转与接触不良。第二，故障安全闭锁与手动复位：八状态机、传感器 2 s 故障闭锁、手动复位互锁，跳闸后不自动重启。</p>
+        <p>第三，保护优先的 RTOS 线程划分：保护线程优先级 8，显示 12、通信 14，显示刷屏和串口长包不能挡住切断。第四，5 V 桌面场景的 MCU 外设集成与可观测性：USB 供电、保险丝、MOSFET、OLED、按键、USART 事件记录和 SWD 调试做成可演示样机；我们不主张首创，也不替代商用保护器。下一页看这些机制怎么分层验证。</p>
       </div>
       <div class="s7-top">
-        <p>不是单点参数堆叠，而是把“电-热-执行-复位”组合成可演示、可验证的闭环。</p>
+        <p>不是单点参数堆叠，而是把“多源判据 - 实时调度 - 故障闭锁 - 本地交互”做成 MCU 可验证闭环。</p>
         <span class="badge badge-accent">D4+ 基准方案</span>
       </div>
-      <p class="demo-cue"><b>对照</b><span>每条机制右侧的“边界 / 验证”都对应测试用例 T4–T6、T8/T10，不是口号。</span></p>
+      <p class="demo-cue"><b>对照</b><span>每条机制右侧的“边界 / 验证”都对应测试用例 T4–T6、T8/T10，不是口号；重点讲 01 调度与 03 线程划分。</span></p>
       <div class="mech-list">
         <div class="mech-row">
           <span class="mech-num">01</span>
@@ -1913,10 +1954,10 @@ canvas{display:block}
             </svg>
           </div>
           <div class="mech-text">
-            <b>电-热联合判据</b>
-            <p>不只看电流：功率、温度、温升速率共同判断；“功率不高但温升快”的堵转/积热也能提前触发。</p>
+            <b>多源判据的统一调度</b>
+            <p>sensor_thread 滤波打包，protect_thread 消息唤醒后统一判断 P、T、dT/dt；不只测电流，“功率不高但温升快”也能提前触发。</p>
           </div>
-          <div class="mech-bound"><em>边界 / 验证</em><span>不宣称“发明电热保护”；讲清组合规则与验证方法。</span><code>验证 T4–T6</code></div>
+          <div class="mech-bound"><em>边界 / 验证</em><span>不宣称“发明电热保护”；原电-热联合判据作为应用算法，重点是多源数据的任务分工与确认。</span><code>验证 T4–T6</code></div>
         </div>
         <div class="mech-row">
           <span class="mech-num">02</span>
@@ -1931,10 +1972,10 @@ canvas{display:block}
             </svg>
           </div>
           <div class="mech-text">
-            <b>本地闭环与手动复位</b>
-            <p>采样、判断、预警、切断、复位都在板端完成；串口断开也能保护，跳闸后保持闭锁，不自动重启。</p>
+            <b>故障安全闭锁与手动复位</b>
+            <p>八状态机统一管理启动、运行、预警、跳闸与冷却；传感器 2 s 故障直接闭锁，跳闸后只能手动复位，且复位不自动重启。</p>
           </div>
-          <div class="mech-bound"><em>边界 / 验证</em><span>不依赖上位机 / 云平台；串口只做遥测与命令。</span><code>验证 T8 / T10</code></div>
+          <div class="mech-bound"><em>边界 / 验证</em><span>不依赖上位机；串口只做遥测与命令；故障未排除时复位被拒绝。</span><code>验证 T7 / T8</code></div>
         </div>
         <div class="mech-row">
           <span class="mech-num">03</span>
@@ -1948,10 +1989,10 @@ canvas{display:block}
             </svg>
           </div>
           <div class="mech-text">
-            <b>保护优先的线程划分</b>
-            <p>protect_thread 优先级 8、由消息唤醒；显示与串口慢，也不能阻塞判断；RTOS 调度让“保护先跑”。</p>
+            <b>保护优先的 RTOS 线程划分</b>
+            <p>protect_thread 优先级 8、由消息唤醒；hmi_thread 12、comm_thread 14，显示与串口慢也不能阻塞判断。</p>
           </div>
-          <div class="mech-bound"><em>边界 / 验证</em><span>高优先级不等于零延迟；要测最坏响应与看门狗兜底。</span><code>验证 T4 / T10</code></div>
+          <div class="mech-bound"><em>边界 / 验证</em><span>高优先级不等于零延迟；要测最坏响应、栈占用，并用看门狗兜底。</span><code>验证 T4 / T10</code></div>
         </div>
         <div class="mech-row">
           <span class="mech-num">04</span>
@@ -1968,13 +2009,13 @@ canvas{display:block}
             </svg>
           </div>
           <div class="mech-text">
-            <b>5 V 低压 + 硬件兜底</b>
-            <p>只做 5 V 桌面负载；软件失效时 2 A 保险丝仍能断开；场景限定在实验室与教学演示。</p>
+            <b>MCU 外设集成与可观测性</b>
+            <p>只用 5 V 桌面负载，USB、保险丝、MOSFET、OLED / 按键、USART 事件记录与 SWD 调试集成到一块可演示样机；软件失效时 2 A 保险丝仍兜底。</p>
           </div>
-          <div class="mech-bound"><em>边界 / 验证</em><span>不做市电 / 高压 / 大功率；不替代商用保护器。</span><code>安全边界</code></div>
+          <div class="mech-bound"><em>边界 / 验证</em><span>不做市电 / 高压 / 大功率；不替代商用保护器；不主张首创。</span><code>安全边界 · T1–T10</code></div>
         </div>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：哪条最关键？答：电热联合判据最能体现项目差异；但前提是本地闭环可靠，所以主链路优先。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：哪条最关键？答：保护优先的线程划分 + 多源判据调度最能体现单片机系统设计；安全上仍以 2 A 保险丝和上电默认关断兜底。</p></details>
     </section>
 
     <!-- ============ 08 测试验证 ============ -->
@@ -1985,13 +2026,13 @@ canvas{display:block}
           <span class="s-kicker">测试验证 / VALIDATION</span>
           <h2 class="s-title">先定义怎么测，再谈指标</h2>
         </div>
-        <p class="s-sub">以下全部为设计目标 / 拟验证；实物完成后用 T1–T10 的测试记录替换，不在网页里冒充实测。</p>
+        <p class="s-sub">以下全部为设计目标 / 拟验证；实物完成后用 T1–T10 与 MCU 指标记录替换，不在网页里冒充实测。</p>
       </header>
       <div class="page-prose">
-        <p>测试分三层：L1 校准，T1 到 T3，验证电压、电流、温度采样和功率计算；L2 保护，T4 到 T6，验证过功率、过温、温升速率和故障切断；L3 系统，T7 到 T10，验证复位、连续运行、掉线恢复和整机联动。</p>
-        <p>响应时间、4 小时连续运行都是<strong>设计目标、拟验证</strong>；右侧实测记录位现在全部是“待实测”，等实物测试后再填。安全上，所有测试只用 5 V 限流电源，不接市电。什么时候做、什么时候必须过关？看下一页的 11 周进度和 W4、W6 两个闸门。</p>
+        <p>测试分三层：L1 校准，T1–T3 验证 V、I、T 采样和功率计算；L2 保护，T4–T6 验证过功率、过温、温升速率与故障切断；L3 MCU 系统，T7–T10 验证复位、4 h 连续、掉线恢复、显示 / 串口阻塞注入和看门狗。</p>
+        <p>响应时间、4 h 连续运行以及 MCU 端的<strong>采样周期抖动、保护线程最坏响应、阻塞注入、看门狗与栈占用</strong>都是<strong>设计目标、拟验证</strong>；右侧实测记录位现在全部是“待实测”，等实物测试后再填。安全上所有测试只用 5 V 限流电源，不接市电。什么时候做、什么时候必须过关？看下一页的 11 周进度和 W4、W6 两个闸门。</p>
       </div>
-      <p class="demo-cue"><b>演示</b><span>点 T6，右侧会显示测试内容与“待实测”记录位；需要时点“在演示台运行”跳回第 04 章，但要说明这是仿真演示。</span></p>
+      <p class="demo-cue"><b>演示</b><span>点 T6 看温升速率用例，再点 T10 看阻塞注入与看门狗口径；需要时点“在演示台运行”跳回第 04 章，但要说明这是仿真演示。</span></p>
       <div class="s8-grid">
         <div class="s8-left">
           <section class="panel resp-panel">
@@ -2018,10 +2059,19 @@ canvas{display:block}
             <div class="stat-mini"><span>温度 10–60 °C</span><b>≤±0.5<small>°C</small></b><em>对比标准温度计</em></div>
             <div class="stat-mini"><span>连续运行</span><b>4<small>h</small></b><em>误动作 0 次 · 无死机</em></div>
           </div>
+          <section class="panel mcu-panel" aria-label="MCU 实时指标设计目标">
+            <div class="panel-h"><h3>MCU 指标 · 设计目标 / 待实测</h3><span class="badge badge-warn">拟验证</span></div>
+            <div class="mcu-grid">
+              <div class="mcu-item"><span>采样周期</span><b>100 ms <small>· 抖动目标 ≤ ±1 ms</small></b><em>sensor_thread 定时采样与消息投递</em></div>
+              <div class="mcu-item"><span>保护线程响应</span><b>≤ 50 ms <small>· 目标</small></b><em>消息唤醒 → 判据输出，最坏情况待实测</em></div>
+              <div class="mcu-item"><span>阻塞注入</span><b>仍按 300 ms 确认 <small>· T10</small></b><em>显示刷屏 / 串口长包注入下不推迟保护</em></div>
+              <div class="mcu-item"><span>看门狗与资源占用</span><b>看门狗 + 栈监测</b><em>Flash / RAM / 最大栈占用<strong>待实测</strong></em></div>
+            </div>
+          </section>
           <div class="val-layers" aria-label="测试分层 T1–T10">
             <div class="val-layer"><span class="vl-tag">L1 校准</span><div class="vl-chips"><b>T1</b><b>T2</b><b>T3</b></div><p>电压 / 功率 / 温度</p></div>
             <div class="val-layer"><span class="vl-tag vl-tag-warn">L2 保护</span><div class="vl-chips"><b>T4</b><b>T5</b><b>T6</b></div><p>过功率 / 过温 / 温升速率</p></div>
-            <div class="val-layer"><span class="vl-tag vl-tag-deep">L3 系统</span><div class="vl-chips"><b>T7</b><b>T8</b><b>T9</b><b>T10</b></div><p>故障 / 复位 / 4 h / 看门狗</p></div>
+            <div class="val-layer"><span class="vl-tag vl-tag-deep">L3 MCU 系统</span><div class="vl-chips"><b>T7</b><b>T8</b><b>T9</b><b>T10</b></div><p>故障 / 复位 / 4h / 阻塞 / 看门狗</p></div>
           </div>
           <div class="s8-stamp"><span>DESIGN TARGET / 拟验证 · 非实测记录</span><span>实测数据待补充</span></div>
         </div>
@@ -2037,7 +2087,7 @@ canvas{display:block}
             <button type="button" class="test-chip" data-test="T7"><b>T7</b><span>传感器故障</span></button>
             <button type="button" class="test-chip" data-test="T8"><b>T8</b><span>手动复位</span></button>
             <button type="button" class="test-chip" data-test="T9"><b>T9</b><span>4 h 连续</span></button>
-            <button type="button" class="test-chip" data-test="T10"><b>T10</b><span>看门狗</span></button>
+            <button type="button" class="test-chip" data-test="T10"><b>T10</b><span>阻塞注入</span></button>
           </div>
           <div class="test-detail" id="testDetail" aria-live="polite">
             <div class="test-detail-head"><b id="testTitle">T4 · 过功率</b><span id="testScenario">对应场景：过功率</span></div>
@@ -2051,6 +2101,7 @@ canvas{display:block}
               <div class="tr-line"><b>T4 过功率</b><span>—</span><em>待实测</em><span>波形 / 秒表</span></div>
               <div class="tr-line"><b>T5 / T6 温升</b><span>—</span><em>待实测</em><span>温度曲线</span></div>
               <div class="tr-line"><b>T9 连续 4 h</b><span>—</span><em>待实测</em><span>日志 / 计时</span></div>
+              <div class="tr-line"><b>T10 阻塞注入</b><span>—</span><em>待实测</em><span>串口日志</span></div>
             </div>
           </div>
           <div class="test-actions">
@@ -2059,7 +2110,7 @@ canvas{display:block}
           </div>
         </section>
       </div>
-      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：现在有实测数据吗？答：还没有，目前是设计目标与测试计划；实测数据会在实物完成后按 T1–T10 逐项填入。</p></details>
+      <details class="page-qa"><summary>答辩备忘 · 可能被问</summary><p>问：现在有实测数据吗？MCU 侧还要测什么？答：还没有，目前是设计目标与测试计划；MCU 侧重点测采样周期抖动、保护线程最坏响应、显示与串口阻塞注入下的切断时间、看门狗恢复以及 Flash / RAM / 栈占用，全部待实物补测。</p></details>
     </section>
 
     <!-- ============ 09 进度计划 ============ -->
@@ -2074,7 +2125,7 @@ canvas{display:block}
       </header>
       <div class="page-prose">
         <p>进度一共 11 周，从 2026 年 12 月 26 日到 2027 年 3 月 11 日 20 点截止。</p>
-        <p>两个关键闸门：<strong>W4，2027 年 1 月 22 日</strong>，核心链路必须能演示采样、显示、跳闸和复位；过不了就立即收口到 D4-Lite。<strong>W6，2027 年 2 月 5 日</strong>，要完成 4 小时连续运行和功能冻结；只有过关并且还剩两周，才叠加 D4-Pro 的反时限和 Vload 回读。</p>
+        <p>两个关键闸门：<strong>W4，2027 年 1 月 22 日</strong>，核心链路必须能演示采样、显示、跳闸和复位；过不了就立即收口到 D4-Lite。<strong>W6，2027 年 2 月 5 日</strong>，要完成 4 小时连续运行和功能冻结；只有过关并且还剩两周，才叠加 D4-Pro 的反时限和 Vload 回读。W4 和 W6 闸门同时记录一版 MCU 基线：采样抖动、保护线程响应、阻塞注入和栈占用，W6 再复测。</p>
         <p>之后 W9 文档冻结、W10 录视频、W11 上传和回检。计划再紧也要有兜底，最后看风险预案。</p>
       </div>
       <p class="demo-cue"><b>演示</b><span>先点 W4 闸门，再点 W6 闸门，右侧卡片会切换判定与动作；不用逐周念甘特图。</span></p>
@@ -2283,7 +2334,7 @@ canvas{display:block}
 
     <footer class="deck-foot">
       <span class="foot-count" id="footCount">START</span>
-      <span class="foot-label" id="footLabel">5 V 电热联测与分级保护 · 组会汇报</span>
+      <span class="foot-label" id="footLabel">STM32F407 + RT-Thread · 电热联测与分级保护终端</span>
       <span class="key-hint">← → 翻页 · ↑ ↓ 滚动本页 · 1–0 跳章 · O 总览 · F 全屏 · R 重置演示</span>
       <span class="nav-btns">
         <button class="nav-btn" id="prevBtn" type="button" aria-label="上一页">←</button>
@@ -2298,15 +2349,15 @@ canvas{display:block}
     <button class="btn btn-ghost btn-sm" id="ovClose" type="button">返回演示</button>
   </div>
   <div class="ov-grid">
-    <button class="ov-card" type="button" data-go="0"><span>00 / 封面</span><b>5 V 电热联测与分级保护</b><small>保护闭环：采样 → 判断 → 切断 → 复位</small></button>
-    <button class="ov-card" type="button" data-go="1"><span>01 / 概述</span><b>从“能读数”到“能保护”</b><small>0–1 V 测量 → 缺口 → D4+</small></button>
-    <button class="ov-card" type="button" data-go="2"><span>02 / 需求</span><b>三类负载，一套边界</b><small>5 V · 1.5 A · 2 A 保险丝 · F1–F8</small></button>
-    <button class="ov-card" type="button" data-go="3"><span>03 / 现状</span><b>竞赛有“测”，缺“热 + 执行”</b><small>往届电赛 + 重庆赛事 4 个坐标</small></button>
+    <button class="ov-card" type="button" data-go="0"><span>00 / 封面</span><b>STM32F407 + RT-Thread 终端</b><small>5 V 电热联测与分级保护 · 4 线程 / 8 状态</small></button>
+    <button class="ov-card" type="button" data-go="1"><span>01 / 概述</span><b>从“能读数”到“嵌入式保护终端”</b><small>0–1 V 测量 → 多源保护链 → STM32 + RT-Thread</small></button>
+    <button class="ov-card" type="button" data-go="2"><span>02 / 需求</span><b>三类负载，一套边界</b><small>5 V · 1.5 A · 2 A 保险丝 · F1–F8 → MCU 任务</small></button>
+    <button class="ov-card" type="button" data-go="3"><span>03 / 现状</span><b>从“单点检测”到“实时闭环”</b><small>4 条技术路线 → MCU 多源判据空位</small></button>
     <button class="ov-card" type="button" data-go="4"><span>04 / 方案</span><b>交互演示台</b><small>7 个场景 · D4+ / Lite / Pro 可切换</small></button>
-    <button class="ov-card" type="button" data-go="5"><span>05 / 硬件</span><b>8 个模块 + BOM</b><small>点击模块看参数、引脚与作用</small></button>
-    <button class="ov-card" type="button" data-go="6"><span>06 / 软件</span><b>四线程与八状态</b><small>保护判据流程 · 优先级 · 可点击状态</small></button>
-    <button class="ov-card" type="button" data-go="7"><span>07 / 创新</span><b>四条组合机制</b><small>联合判据 · 本地闭环 · 保护优先 · 5 V 兜底</small></button>
-    <button class="ov-card" type="button" data-go="8"><span>08 / 测试</span><b>T1–T10 与响应目标</b><small>全部设计目标 / 拟验证，非实测</small></button>
+    <button class="ov-card" type="button" data-go="5"><span>05 / 硬件</span><b>主控为核 + 资源分配表</b><small>STM32F407 外设 / 引脚 · 8 模块 · BOM</small></button>
+    <button class="ov-card" type="button" data-go="6"><span>06 / 软件</span><b>四线程保护优先</b><small>100 ms 采样 · 8 状态机 · 阻塞注入待测</small></button>
+    <button class="ov-card" type="button" data-go="7"><span>07 / 创新</span><b>四条 MCU 着力点</b><small>多源调度 · 故障闭锁 · 保护优先 · 外设集成</small></button>
+    <button class="ov-card" type="button" data-go="8"><span>08 / 测试</span><b>T1–T10 + MCU 实时指标</b><small>全部设计目标 / 拟验证，非实测</small></button>
     <button class="ov-card" type="button" data-go="9"><span>09 / 进度</span><b>11 周 · W4 / W6 闸门</b><small>2026-12-26 → 2027-03-11 20:00</small></button>
     <button class="ov-card" type="button" data-go="10"><span>10 / 风险</span><b>风险矩阵 R1–R7</b><small>点击气泡看影响与预案</small></button>
   </div>
@@ -2358,7 +2409,7 @@ canvas{display:block}
   const helpBtn = $('#helpBtn');
   const fullBtn = $('#fullBtn');
   const SLIDE_TITLES = [
-    '封面 · 5 V 电热联测与分级保护', '01 项目概述', '02 需求分析与应用场景', '03 研究现状',
+    '封面 · STM32F407 + RT-Thread 保护终端', '01 项目概述', '02 需求分析与应用场景', '03 研究现状',
     '04 总体方案 · 交互演示台', '05 硬件设计', '06 软件设计', '07 创新点',
     '08 测试验证', '09 进度计划（11 周）', '10 风险预案'
   ];
@@ -2526,8 +2577,8 @@ canvas{display:block}
   /* ---------- 01 stage ---------- */
   const STAGE_INFO = {
     a: '已有：0–1 V 电压测量、串口显示与基础电子制作经验；电源、PCB 与调试经验可以直接迁移。',
-    b: '缺口：看不到电流、功率与温度，也没有执行机构；异常时只能靠人发现，事后无法闭锁。',
-    c: 'D4+：把 5 V 桌面负载的“电”与“热”放进同一条本地闭环，先保证主链路能演示，再叠加增强规则。'
+    b: '缺口：只有单点电压读数，没有多源采集、执行机构、实时保护和状态闭锁；异常只能靠人发现。',
+    c: 'D4+：用 STM32F407 + RT-Thread 把多源采样、保护判断、闭锁复位和本地 HMI 做成 4 线程 / 8 状态机终端。'
   };
   $$('.stage-step').forEach(btn => btn.addEventListener('click', () => {
     $$('.stage-step').forEach(b => {
@@ -2574,10 +2625,10 @@ canvas{display:block}
 
   /* ---------- 03 past research ---------- */
   const PAST = {
-    c2019: '<b>2019 电赛 C 题：</b>给了“5 V 负载故障检测 + 报警 + 显示”的传统；没覆盖热保护与本地切断闭环。',
-    j2023: '<b>2023 电赛 J 题：</b>给了故障元件编号与断路 / 短路类型辨识；没做 5 V 桌面负载的电热联测。D4-Pro 只做 5 类低复杂度故障码，不做线路定位。',
-    b2024: '<b>2024 电赛 B 题：</b>给了 V / I / P / PF 测量与 1% 级校准意识；没覆盖切断、闭锁与复位链路。',
-    cq: '<b>重庆赛事 · 近两届：</b>作品普遍是“真实场景 + 完整样机 + 现场演示”；但多数仍是通用测量仪器，电热联测 + 分级保护仍有空位。'
+    single: '<b>单点阈值 / 保护芯片：</b>过流、过温单点切断快、硬件简单；但判据固定，不能做多源联合、dT/dt 趋势、事件记录和本地分级交互。',
+    display: '<b>纯测量显示仪表：</b>V / I / P 校准与显示成熟，往届电赛 2019 C、2023 J、2024 B 提供了测量与校准背景；但多数只“测”，不包含本地切断与闭锁复位。',
+    host: '<b>上位机采集判断：</b>曲线、记录和远程控制能力强；但依赖 PC / 云平台，本地断电或通信中断时无法独立保护，MCU 端变成“采集卡”。',
+    mcu: '<b>单片机竞赛公开作品：</b>场景真实、样机完整、现场能演示；但“INA226 + 阈值 + 继电器 + OLED”正在同质化。D4+ 的差异是把多源判据、RTOS 保护优先调度和八状态闭锁放进同一套 MCU 固件。'
   };
   function selectPast(id) {
     if (!PAST[id]) return;
@@ -3152,7 +3203,7 @@ canvas{display:block}
     fuse: '<b>2 A 保险丝</b> · 入口硬件兜底，不经过软件',
     load: '<b>5 V 桌面负载</b> · 风扇 / LED / 小执行器；温升由 SHT30 贴近测量',
     sht30: '<b>SHT30 测温</b> · I²C 0x44 · 贴近负载，2 s 窗口拟合温升速率',
-    mcu: '<b>STM32F407VET6</b> · 168 MHz · RT-Thread 四线程 · 保护优先',
+    mcu: '<b>STM32F407VET6</b> · 168 MHz · RT-Thread 四线程 · 8 状态机 · 看门狗 + 栈监测',
     mosfet: '<b>Q1 低侧 NMOS</b> · PA6 / TIM3_CH1 · 100 Ω 栅极 + 10 kΩ 下拉 · 1N5819 续流',
     hmi: '<b>OLED + 2 按键 + 蜂鸣器</b> · 0x3C · K1 阈值 / K2 复位 / 预警与故障提示'
   };
@@ -3182,9 +3233,9 @@ canvas{display:block}
       role: '探头贴近负载 / 热源；先做中值与滑动平均，再用 2 s 窗口估计温升速率。'
     },
     mcu: {
-      title: 'STM32F407VET6', tag: '168 MHz · Cortex-M4 · RT-Thread',
-      specs: ['4 业务线程', '8 状态机（D4+）', '保护优先调度'],
-      role: 'protect_thread 优先级 8、消息触发；采样、显示、通信分层运行，保护不依赖上位机。'
+      title: 'STM32F407VET6', tag: '168 MHz · Cortex-M4F · RT-Thread',
+      specs: ['4 业务线程', 'I²C1 + UART1 + PWM + SWD', '看门狗 + 栈监测'],
+      role: '主控负责定时采样、保护调度、状态机与 HMI：protect_thread 优先级 8、消息触发；采样、显示、通信分层运行，保护不依赖上位机。'
     },
     fuse: {
       title: '2 A 保险丝', tag: '入口硬件兜底',
@@ -3252,7 +3303,7 @@ canvas{display:block}
     SELF_TEST: ['自检', '检查 I²C / 传感器 / OLED；失败进入故障闭锁（D4+ 有，D4-Lite 无）。'],
     IDLE: ['待机', '负载关闭，等待启动命令或手动复位；不自动重启。'],
     SOFT_START: ['软启动', 'PWM 200 ms 斜坡；启动屏蔽 500 ms 内不触发跳闸（D4-Lite 无）。'],
-    RUNNING: ['运行', '100 ms 采样与保护判断；负载正常供电。'],
+    RUNNING: ['运行', 'sensor_thread 100 ms 采样，protect_thread 由消息唤醒做保护判断；负载正常供电。'],
     WARNING: ['预警', '预警成立，继续采样；满足跳闸条件即切断，原因消失可回 RUNNING。'],
     TRIPPED: ['跳闸闭锁', 'MOSFET 立即关断并闭锁；仅手动复位可退出。'],
     COOLDOWN: ['冷却确认', '复位后冷却确认；温度与故障条件满足才回 IDLE 并保持负载关闭。']
@@ -3321,10 +3372,10 @@ canvas{display:block}
       target: '误动作 0 次、无死机。'
     },
     T10: {
-      title: 'T10 · 看门狗', scenario: 'short', scenarioLabel: '短路异常（模拟异常关断）',
-      what: '人为阻塞线程或模拟死循环。',
-      look: '负载能否默认关闭，异常后是否自动恢复。',
-      target: '故障时安全断开，不自动重启。'
+      title: 'T10 · 阻塞注入 / 看门狗', scenario: 'short', scenarioLabel: '短路异常（模拟异常关断）',
+      what: '显示刷屏或串口持续发长包时触发过功率；再模拟线程死循环，观察看门狗。',
+      look: '保护是否仍按 3 次确认切断；看门狗复位后负载是否默认关闭。',
+      target: '阻塞不推迟切断；异常复位后不自动重启。'
     }
   };
   let selectedTest = 'T4';
@@ -3418,7 +3469,7 @@ canvas{display:block}
     R3: { title: 'MOSFET 发热 / 误导通', level: '中高 · 高影响', lv: 'lv-high', impact: '负载无法切断或器件损坏。', plan: '低 Rds(on) 选型；100 Ω 栅极 + 10 kΩ 下拉 + 1N5819 续流 + 2 A 保险丝；上电默认关断，带载实测温升。', trace: 'T4 / T6 / T10', fallback: '默认关断 + 2 A 保险丝兜底' },
     R4: { title: '测温位置不准', level: '中 · 中影响', lv: '', impact: '温度读数滞后或偏高。', plan: 'SHT30 贴近负载 / 热源，导热硅脂固定；5 点中值 + 滑动平均；实测标定位置误差。', trace: 'T3 / T5', fallback: '重新固定测温点并标定' },
     R5: { title: '时间不足', level: '中高 · 高影响', lv: 'lv-high', impact: '增强功能做不完，影响整体完成度。', plan: 'W4 / W6 闸门：砍事件记录、软启动、串口设阈值，必要时切 D4-Lite；先保主链路可演示。', trace: 'W4 / W6 闸门', fallback: '闸门未过 → 切 D4-Lite' },
-    R6: { title: '同质化质疑', level: '中 · 中影响', lv: '', impact: '答辩时被认为只是常规套件。', plan: '讲电-热联合、分级保护、本地闭环与前基；不宣称首创，用测试记录与边界说明回应。', trace: 'T4–T6 记录', fallback: '用测试数据与边界说明回应' },
+    R6: { title: '同质化质疑', level: '中 · 中影响', lv: '', impact: '答辩时被认为只是常规套件。', plan: '讲多源判据调度、保护优先线程、八状态闭锁与本地闭环；不宣称首创，用测试记录与边界说明回应。', trace: 'T4–T6 / T10 记录', fallback: '用测试数据与边界说明回应' },
     R7: { title: '匿名违规', level: '低概率 · 高影响', lv: 'lv-high', impact: '材料被判违规，直接影响参赛资格。', plan: '提交前逐项检查计划书 / 网页 / 视频：不出现院校、教师、队员姓名、联系方式与校徽。', trace: 'W9 文档冻结', fallback: '匿名检查通过后再上传' }
   };
   function selectRisk(id) {
@@ -3452,7 +3503,7 @@ canvas{display:block}
 
   /* ---------- init ---------- */
   selectLoad('fan');
-  selectPast('c2019');
+  selectPast('mcu');
   selectHw('ina226');
   selectRule('p');
   selectTest('T4');
